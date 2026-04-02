@@ -6,13 +6,27 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "updates": {
+      "url": "https://u.expo.dev/c0a1e7f2-1966-473f-9a26-44d171877c23"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#18A7A0"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Precisamos da câmera para tirar foto do cliente.",
+        "NSPhotoLibraryUsageDescription": "Precisamos da galeria para selecionar foto do cliente.",
+        "NSLocationWhenInUseUsageDescription": "Precisamos da localização para capturar o GPS do cliente.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Precisamos da localização para capturar o GPS do cliente.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.andersonsouza.appmetaltechnovocom.andersonsouza.appmetaltechnovo"
     },
     "android": {
       "adaptiveIcon": {
@@ -20,10 +34,43 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.andersonsouza.AppMetalTechNovo"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Precisamos de acesso à galeria para foto do cliente.",
+          "cameraPermission": "Precisamos da câmera para tirar foto do cliente."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Precisamos da localização para capturar o GPS do cliente."
+        }
+      ],
+      "expo-asset",
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c0a1e7f2-1966-473f-9a26-44d171877c23"
+      }
     }
   }
 }
